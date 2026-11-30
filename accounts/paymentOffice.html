@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Office Payment</title>
+<style>
+@page{ margin:20mm; }
+body{ font-family:Arial, Helvetica, sans-serif; margin:0; color:#222; }
+.header-table{ width:100%; border-collapse:collapse; border-bottom:4px solid #333; margin-bottom:25px; }
+.header-table td{ vertical-align:top; padding:15px; }
+.title{ text-align:center; }
+.title h1{ margin:0; letter-spacing:2px; }
+.company-name{ font-size:16px; font-weight:bold; }
+.logo{ max-width:120px; max-height:60px; }
+.meta-table,.items-table,.totals-table{ width:100%; border-collapse:collapse; }
+.meta-table td{ width:50%; padding:10px; vertical-align:top; }
+.section-title{ font-weight:bold; text-transform:uppercase; font-size:12px; }
+.items-table th{ background:#444; color:#fff; padding:8px; font-size:12px; }
+.items-table td{ border:1px solid #ccc; padding:8px; font-size:13px; }
+.text-right{ text-align:right; }
+.text-center{ text-align:center; }
+.totals-wrap{ margin-top:20px; }
+.totals-table{ width:45%; margin-left:auto; }
+.totals-table td{ padding:6px 8px; border-bottom:1px solid #eee; }
+.totals-table tr.net td{ font-weight:bold; font-size:14px; border-top:2px solid #333; border-bottom:none; }
+.footer{ margin-top:30px; border-top:1px solid #ccc; padding-top:10px; text-align:center; font-size:12px; }
+</style>
+</head>
+<body>
+<table class="header-table">
+<tr>
+<td style="width:20%;text-align:left;">
+{{#if image}}<img class="logo" src="data:image/png;base64,{{image}}" alt="logo"/>{{/if}}
+</td>
+<td style="width:50%;" class="title"><h1>OFFICE PAYMENT</h1></td>
+<td style="width:30%;text-align:right;white-space:nowrap;">
+<strong>PAYMENT:</strong> {{main.docCode}}<br>
+<strong>DATE:</strong> {{main.docDate}}
+</td>
+</tr>
+<tr>
+<td colspan="3" style="text-align:left;">
+<span class="company-name">{{companyName}}</span><br>
+{{companyAddress}}<br>
+{{#if billingBranchName}}Branch: {{billingBranchName}}<br>{{/if}}
+{{#if companyPhone}}Phone: {{companyPhone}}<br>{{/if}}
+{{#if companyGstin}}GSTIN: {{companyGstin}}{{/if}}
+</td>
+</tr>
+</table>
+
+<table class="meta-table">
+<tr>
+<td>
+<div class="section-title">Paid To</div>
+{{#if details.0.paidTo}}{{details.0.paidTo}}{{else}}-{{/if}}
+</td>
+<td>
+<div class="section-title">Payment Details</div>
+{{#if paymentBranchName}}<strong>Branch:</strong> {{paymentBranchName}}<br>{{else}}<strong>Branch:</strong> {{paymentBranchId}}<br>{{/if}}
+<strong>Ledger:</strong> {{main.ledgerId}}<br>
+<strong>Department:</strong> {{main.departmentId}}<br>
+<strong>Currency:</strong> {{main.currencyId}} (Rate: {{main.currencyExchangeRate}})<br>
+{{#if main.pvType}}<strong>Type:</strong> {{main.pvType}}{{/if}}
+</td>
+</tr>
+</table>
+
+<table class="items-table">
+<thead>
+<tr>
+<th style="width:32%;">Description</th>
+<th class="text-center" style="width:18%;">Cheque Date</th>
+<th style="width:25%;">Payment Method</th>
+<th class="text-right" style="width:25%;">Amount</th>
+</tr>
+</thead>
+<tbody>
+{{#each details}}
+<tr>
+<td>
+<strong>{{this.remarks}}</strong><br>
+{{this.paidTo}}
+{{#if this.manualPaymentNumber}}<br>MP: {{this.manualPaymentNumber}}{{/if}}
+</td>
+<td class="text-center">{{this.chequeDate}}</td>
+<td>{{#if this.chequeNumber}}Cheque {{this.chequeNumber}}{{else}}Bank {{this.bankId}}{{/if}}</td>
+<td class="text-right">{{this.amount}}</td>
+</tr>
+{{/each}}
+</tbody>
+</table>
+
+{{#if setoffs}}
+<table class="items-table" style="margin-top:20px;">
+<thead>
+<tr>
+<th style="width:70%;text-align:left;">Set-Off</th>
+<th class="text-right" style="width:30%;">Amount</th>
+</tr>
+</thead>
+<tbody>
+{{#each setoffs}}
+<tr>
+<td>
+<strong>{{this.setoffRemarks}}</strong><br>
+{{#if this.settlementDocId}}Document: {{this.settlementDocId}}{{/if}}
+{{#if this.settlementDiscount}}<br>Discount: {{this.settlementDiscount}}{{/if}}
+</td>
+<td class="text-right">{{this.settlementAmount}}</td>
+</tr>
+{{/each}}
+</tbody>
+</table>
+{{/if}}
+
+<div class="totals-wrap">
+<table class="totals-table">
+<tr><td class="text-right">Payment Amount</td><td class="text-right">{{#if main.pvAmount}}{{main.pvAmount}}{{else}}0.00{{/if}}</td></tr>
+<tr><td class="text-right">Tax Amount</td><td class="text-right">{{#if main.taxAmount}}{{main.taxAmount}}{{else}}0.00{{/if}}</td></tr>
+{{#if main.roundOff}}<tr><td class="text-right">Round Off</td><td class="text-right">{{main.roundOff}}</td></tr>{{/if}}
+<tr class="net"><td class="text-right">Payment Total</td><td class="text-right">{{#if main.pvTotal}}{{main.pvTotal}}{{else}}0.00{{/if}}</td></tr>
+</table>
+</div>
+
+<div class="footer">
+Thank you for your payment<br>
+{{#if main.paymentMainRemarks}}{{main.paymentMainRemarks}}{{/if}}
+</div>
+</body>
+</html>
