@@ -15,8 +15,11 @@ body{ font-family:Arial, Helvetica, sans-serif; margin:0; color:#222; }
 .meta-table,.items-table,.totals-table{ width:100%; border-collapse:collapse; }
 .meta-table td{ width:50%; padding:10px; vertical-align:top; }
 .section-title{ font-weight:bold; text-transform:uppercase; font-size:12px; }
+.setoff-section{ margin-top:20px; }
+.setoff-title{ margin:0 0 8px; font-size:12px; font-weight:bold; text-transform:uppercase; }
 .items-table th{ background:#444; color:#fff; padding:8px; font-size:12px; }
 .items-table td{ border:1px solid #ccc; padding:8px; font-size:13px; }
+.items-table tfoot td{ font-weight:bold; }
 .text-right{ text-align:right; }
 .text-center{ text-align:center; }
 .totals-wrap{ margin-top:20px; }
@@ -92,26 +95,37 @@ body{ font-family:Arial, Helvetica, sans-serif; margin:0; color:#222; }
 </table>
 
 {{#if setoffs}}
-<table class="items-table" style="margin-top:20px;">
+<div class="setoff-section">
+<div class="setoff-title">SET OFF DETAILS</div>
+<table class="items-table">
 <thead>
 <tr>
-<th style="width:70%;text-align:left;">Set-Off</th>
-<th class="text-right" style="width:30%;">Amount</th>
+<th style="width:24%;text-align:left;">Bill No.</th>
+<th class="text-center" style="width:19%;">Bill Date</th>
+<th class="text-right" style="width:19%;">Bill Amount</th>
+<th class="text-right" style="width:19%;">Balance Due</th>
+<th class="text-right" style="width:19%;">Set Off Amount</th>
 </tr>
 </thead>
 <tbody>
 {{#each setoffs}}
 <tr>
-<td>
-<strong>{{this.setoffRemarks}}</strong><br>
-{{#if this.settlementDocId}}Document: {{this.settlementDocId}}{{/if}}
-{{#if this.settlementDiscount}}<br>Discount: {{this.settlementDiscount}}{{/if}}
-</td>
-<td class="text-right">{{this.settlementAmount}}</td>
+<td>{{this.settlementDocId}}</td>
+<td class="text-center">{{this.settlementDocDate}}</td>
+<td class="text-right">{{formatNumber this.settlementDocAmount 2}}</td>
+<td class="text-right">{{formatNumber this.balanceDue 2}}</td>
+<td class="text-right">{{formatNumber this.settlementAmount 2}}</td>
 </tr>
 {{/each}}
 </tbody>
+<tfoot>
+<tr>
+<td colspan="4" class="text-right">Total Set Off Amount</td>
+<td class="text-right">{{formatNumber setoffTotal 2}}</td>
+</tr>
+</tfoot>
 </table>
+</div>
 {{/if}}
 
 <div class="totals-wrap">
