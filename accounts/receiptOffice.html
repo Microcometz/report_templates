@@ -4,236 +4,241 @@
 <meta charset="UTF-8">
 <title>Office Receipt</title>
 <style>
-@page{
-    margin:20mm;
+@page {
+    margin: 20mm;
 }
-body{
-    font-family:Arial, Helvetica, sans-serif;
-    margin:0;
-    color:#222;
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    color: #222;
 }
-.header-table{
-    width:100%;
-    border-collapse:collapse;
-    border-bottom:4px solid #333;
-    margin-bottom:25px;
-}
-.header-table td{
-    vertical-align:top;
-    padding:15px;
-}
-.title{
-    text-align:center;
-}
-.title h1{
-    margin:0;
-    letter-spacing:2px;
-}
-.company-name{
-    font-size:16px;
-    font-weight:bold;
-}
-.logo{
-    max-width:120px;
-    max-height:60px;
-}
+.header-table,
 .meta-table,
 .items-table,
-.totals-table{
-    width:100%;
-    border-collapse:collapse;
+.totals-table {
+    width: 100%;
+    border-collapse: collapse;
 }
-.meta-table td{
-    width:50%;
-    padding:10px;
-    vertical-align:top;
+.header-table {
+    border-bottom: 4px solid #333;
+    margin-bottom: 25px;
 }
-.section-title{
-    font-weight:bold;
-    text-transform:uppercase;
-    font-size:12px;
+.header-table td {
+    vertical-align: top;
+    padding: 15px;
 }
-.setoff-section{
-    margin-top:20px;
+.title {
+    text-align: center;
 }
-.setoff-title{
-    margin:0 0 8px;
-    font-size:12px;
-    font-weight:bold;
-    text-transform:uppercase;
+.title h1 {
+    margin: 0;
+    letter-spacing: 2px;
 }
-.items-table th{
-    background:#444;
-    color:#fff;
-    padding:8px;
-    font-size:12px;
+.company-name {
+    font-size: 16px;
+    font-weight: bold;
 }
-.items-table td{
-    border:1px solid #ccc;
-    padding:8px;
-    font-size:13px;
+.logo {
+    max-width: 120px;
+    max-height: 60px;
 }
-.items-table tfoot td{
-    font-weight:bold;
+.meta-table td {
+    width: 50%;
+    padding: 10px;
+    vertical-align: top;
 }
-.text-right{text-align:right;}
-.text-center{text-align:center;}
-.totals-wrap{
-    margin-top:20px;
+.section-title,
+.setoff-title {
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 12px;
 }
-.totals-table{
-    width:45%;
-    margin-left:auto;
+.items-table {
+    margin-top: 15px;
 }
-.totals-table td{
-    padding:6px 8px;
-    border-bottom:1px solid #eee;
+.items-table th {
+    background: #444;
+    color: #fff;
+    padding: 8px;
+    font-size: 12px;
 }
-.totals-table tr.net td{
-    font-weight:bold;
-    font-size:14px;
-    border-top:2px solid #333;
-    border-bottom:none;
+.items-table td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    font-size: 13px;
 }
-.footer{
-    margin-top:30px;
-    border-top:1px solid #ccc;
-    padding-top:10px;
-    text-align:center;
-    font-size:12px;
+.text-right {
+    text-align: right;
+}
+.text-center {
+    text-align: center;
+}
+.setoff-section,
+.totals-wrap {
+    margin-top: 20px;
+}
+.setoff-title {
+    margin: 0 0 8px;
+}
+.totals-table {
+    width: 45%;
+    margin-left: auto;
+}
+.totals-table td {
+    padding: 6px 8px;
+    border-bottom: 1px solid #eee;
+}
+.footer {
+    margin-top: 30px;
+    border-top: 1px solid #ccc;
+    padding-top: 10px;
+    text-align: center;
+    font-size: 12px;
 }
 </style>
 </head>
 <body>
+
 <table class="header-table">
-<tr>
-<td style="width:20%;text-align:left;">
-{{#if image}}
-<img class="logo" src="data:image/png;base64,{{image}}" alt="logo"/>
-{{/if}}
-</td>
-<td style="width:50%;" class="title">
-<h1>OFFICE RECEIPT</h1>
-</td>
-<td style="width:30%;text-align:right;white-space:nowrap;">
-<strong>RECEIPT:</strong> {{main.docCode}}<br>
-<strong>DATE:</strong> {{main.docDate}}
-</td>
-</tr>
-<tr>
-<td colspan="3" style="text-align:left;">
-<span class="company-name">{{companyName}}</span><br>
-{{companyAddress}}<br>
-{{#if billingBranchName}}Branch: {{billingBranchName}}<br>{{/if}}
-{{#if companyPhone}}Phone: {{companyPhone}}<br>{{/if}}
-{{#if companyGstin}}GSTIN: {{companyGstin}}{{/if}}
-</td>
-</tr>
+    <tr>
+        <td style="width: 20%; text-align: left;">
+            {{#if image}}
+            <img class="logo" src="data:image/png;base64,{{image}}" alt="logo">
+            {{/if}}
+        </td>
+        <td style="width: 50%;" class="title">
+            <h1>OFFICE RECEIPT</h1>
+        </td>
+        <td style="width: 30%; text-align: right; white-space: nowrap;">
+            <strong>RECEIPT:</strong> {{main.docCode}}<br>
+            <strong>DATE:</strong> {{main.docDate}}
+        </td>
+    </tr>
+    <tr>
+        <td colspan="3" style="text-align: left;">
+            <span class="company-name">{{companyName}}</span><br>
+            {{companyAddress}}<br>
+            {{#if billingBranchName}}Branch: {{billingBranchName}}<br>{{/if}}
+            {{#if companyPhone}}Phone: {{companyPhone}}<br>{{/if}}
+            {{#if companyGstin}}GSTIN: {{companyGstin}}{{/if}}
+        </td>
+    </tr>
 </table>
 
 <table class="meta-table">
-<tr>
-<td>
-<div class="section-title">Receipt Party</div>
-{{#if details.0.receivedFrom}}{{details.0.receivedFrom}}{{else}}-{{/if}}
-</td>
-<td>
-<div class="section-title">Receipt Details</div>
-{{#if receiptBranchName}}<strong>Branch:</strong> {{receiptBranchName}}<br>{{else}}<strong>Branch:</strong> {{receiptBranchId}}<br>{{/if}}
-<strong>Ledger:</strong> {{main.ledgerId}}<br>
-<strong>Department:</strong> {{main.departmentId}}<br>
-<strong>Currency:</strong> {{main.currencyId}} (Rate: {{main.currencyExchangeRate}})<br>
-{{#if main.rvType}}<strong>Type:</strong> {{main.rvType}}{{/if}}
-</td>
-</tr>
+    <tr>
+        <td>
+            <div class="section-title">Receipt Party</div>
+            {{#if details.0.receivedFrom}}
+                {{details.0.receivedFrom}}
+            {{else}}
+                -
+            {{/if}}
+        </td>
+        <td>
+            <div class="section-title">Receipt Details</div>
+            <strong>Branch:</strong>
+            {{#if invoiceBranchName}}
+                {{invoiceBranchName}}
+            {{else}}
+                {{receiptBranchId}}
+            {{/if}}
+            <br>
+            <strong>Ledger:</strong> {{main.ledgerId}}<br>
+            <strong>Department:</strong> {{main.departmentId}}<br>
+            <strong>Currency:</strong> {{main.currencyId}}
+            (Rate: {{main.currencyExchangeRate}})<br>
+            {{#if main.rvType}}
+            <strong>Type:</strong> {{main.rvType}}
+            {{/if}}
+        </td>
+    </tr>
 </table>
 
 <table class="items-table">
-<thead>
-<tr>
-<th style="width:32%;">Description</th>
-<th class="text-center" style="width:18%;">Cheque Date</th>
-<th style="width:25%;">Payment Method</th>
-<th class="text-right" style="width:25%;">Amount</th>
-</tr>
-</thead>
-<tbody>
-{{#each details}}
-<tr>
-<td>
-<strong>{{this.remarks}}</strong><br>
-{{this.receivedFrom}}
-{{#if this.manualReceiptNumber}}<br>MR: {{this.manualReceiptNumber}}{{/if}}
-</td>
-<td class="text-center">{{this.chequeDate}}</td>
-<td>
-{{#if this.chequeNumber}}Cheque {{this.chequeNumber}}{{else}}Bank {{this.bankId}}{{/if}}
-</td>
-<td class="text-right">{{this.amount}}</td>
-</tr>
-{{/each}}
-</tbody>
+    <thead>
+        <tr>
+            <th style="width: 34%; text-align: left;">Description</th>
+            <th style="width: 24%; text-align: left;">Receipt Reference</th>
+            <th class="text-right" style="width: 21%;">Credit Amount</th>
+            <th class="text-right" style="width: 21%;">Debit Amount</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each details}}
+        <tr>
+            <td>
+                <strong>{{this.remarks}}</strong><br>
+                {{this.receivedFrom}}
+            </td>
+            <td>
+                {{#if this.manualReceiptNumber}}
+                    Manual receipt: {{this.manualReceiptNumber}}
+                {{else}}
+                    {{#if this.bankId}}
+                        Bank ID: {{this.bankId}}
+                    {{else}}
+                        -
+                    {{/if}}
+                {{/if}}
+            </td>
+            <td class="text-right">{{this.creditAmount}}</td>
+            <td class="text-right">{{this.debitAmount}}</td>
+        </tr>
+        {{/each}}
+    </tbody>
 </table>
+
 {{#if setoffs}}
 <div class="setoff-section">
-<div class="setoff-title">SET OFF DETAILS</div>
-<table class="items-table">
-<thead>
-<tr>
-<th style="width:24%;text-align:left;">Document No.</th>
-<th class="text-center" style="width:19%;">Document Date</th>
-<th class="text-right" style="width:19%;">Invoice Amount</th>
-<th class="text-right" style="width:19%;">Balance Due</th>
-<th class="text-right" style="width:19%;">Set-Off Amount</th>
-</tr>
-</thead>
-<tbody>
-{{#each setoffs}}
-<tr>
-<td>{{this.docCode}}</td>
-<td class="text-center">{{this.docDate}}</td>
-<td class="text-right">{{formatNumber this.invoiceTotal 2}}</td>
-<td class="text-right">{{formatNumber this.pendingAmount 2}}</td>
-<td class="text-right">{{formatNumber this.settlementAmount 2}}</td>
-</tr>
-{{/each}}
-</tbody>
-<tfoot>
-<tr>
-<td colspan="4" class="text-right">Total Set Off Amount</td>
-<td class="text-right">{{formatNumber setoffTotal 2}}</td>
-</tr>
-</tfoot>
-</table>
+    <div class="setoff-title">Set-Off Details</div>
+    <table class="items-table">
+        <thead>
+            <tr>
+                <th style="width: 24%; text-align: left;">Document No.</th>
+                <th class="text-center" style="width: 19%;">Document Date</th>
+                <th class="text-right" style="width: 19%;">Invoice Amount</th>
+                <th class="text-right" style="width: 19%;">Balance Due</th>
+                <th class="text-right" style="width: 19%;">Set-Off Amount</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each setoffs}}
+            <tr>
+                <td>{{this.docCode}}</td>
+                <td class="text-center">{{this.docDate}}</td>
+                <td class="text-right">{{this.invoiceTotal}}</td>
+                <td class="text-right">{{this.pendingAmount}}</td>
+                <td class="text-right">{{this.settlementAmount}}</td>
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
 </div>
 {{/if}}
+
 <div class="totals-wrap">
-<table class="totals-table">
-<tr>
-<td class="text-right">Receipt Amount</td>
-<td class="text-right">{{#if main.rvAmount}}{{main.rvAmount}}{{else}}0.00{{/if}}</td>
-</tr>
-<tr>
-<td class="text-right">Tax Amount</td>
-<td class="text-right">{{#if main.taxAmount}}{{main.taxAmount}}{{else}}0.00{{/if}}</td>
-</tr>
-{{#if main.roundOff}}
-<tr>
-<td class="text-right">Round Off</td>
-<td class="text-right">{{main.roundOff}}</td>
-</tr>
-{{/if}}
-<tr class="net">
-<td class="text-right">Receipt Total</td>
-<td class="text-right">{{#if main.rvTotal}}{{main.rvTotal}}{{else}}0.00{{/if}}</td>
-</tr>
-</table>
+    <table class="totals-table">
+        <tr>
+            <td class="text-right">Receipt Amount</td>
+            <td class="text-right">
+                {{#if main.rvAmount}}
+                    {{main.rvAmount}}
+                {{else}}
+                    0.00
+                {{/if}}
+            </td>
+        </tr>
+    </table>
 </div>
 
 <div class="footer">
-Thank you for your payment<br>
-Please retain this receipt
-{{#if main.receiptMainRemarks}}<br>{{main.receiptMainRemarks}}{{/if}}
+    Thank you for your payment<br>
+    Please retain this receipt
+    {{#if main.receiptMainRemarks}}
+    <br>{{main.receiptMainRemarks}}
+    {{/if}}
 </div>
+
 </body>
 </html>
