@@ -19,7 +19,6 @@ body{
     margin-bottom:25px;
 }
 .header-table td{
-    text-align:center;
     vertical-align:top;
     padding:15px;
 }
@@ -35,18 +34,18 @@ body{
     font-weight:bold;
 }
 .logo{
+    float:left;
     max-width:120px;
     max-height:60px;
+    margin:0 12px 8px 0;
 }
 .address-table,
-.meta-table,
 .items-table,
 .totals-table{
     width:100%;
     border-collapse:collapse;
 }
-.address-table td,
-.meta-table td{
+.address-table td{
     padding:10px;
     vertical-align:top;
 }
@@ -75,10 +74,6 @@ body{
 .totals-wrap{
     margin-top:20px;
 }
-.totals-table{
-    width:45%;
-    margin-left:auto;
-}
 .totals-table td{
     padding:6px 8px;
     border-bottom:1px solid #eee;
@@ -101,31 +96,29 @@ body{
 <body>
 <table class="header-table">
 <tr>
-<td style="width:20%;text-align:left;">
-{{#if image}}
-<img class="logo" src="data:image/png;base64,{{image}}" alt="logo"/>
-{{/if}}
-</td>
-<td style="width:50%;" class="title">
+<td colspan="2" class="title">
 <h1>CUSTOMER RECEIPT</h1>
-</td>
-<td style="width:30%;text-align:right;white-space:nowrap;">
-<strong>RECEIPT:</strong> {{main.docCode}}<br>
-<strong>DATE:</strong> {{main.docDate}}
 </td>
 </tr>
 <tr>
-<td colspan="3" style="text-align:left;">
-<span class="company-name">{{companyName}}</span><br>
+<td>
+{{#if image}}
+<img class="logo" src="data:image/png;base64,{{image}}" alt="logo"/>
+{{/if}}
+<strong class="company-name">{{companyName}}</strong><br>
 {{companyAddress}}<br>
 {{#if billingBranchName}}Branch: {{billingBranchName}}<br>{{/if}}
 {{#if companyPhone}}Phone: {{companyPhone}}<br>{{/if}}
 {{#if companyGstin}}GSTIN: {{companyGstin}}{{/if}}
 </td>
+<td style="text-align:right">
+<strong>RECEIPT:</strong> {{main.docCode}}<br>
+<strong>DATE:</strong> {{main.docDate}}
+</td>
 </tr>
 </table>
 
-<table class="meta-table">
+<table class="address-table">
 <tr>
 <td>
 <div class="section-title">Received From</div>
@@ -136,9 +129,11 @@ body{
 </td>
 <td>
 <div class="section-title">Receipt Details</div>
+<div class="address-text">
 {{#if receiptBranchName}}<strong>Branch:</strong> {{receiptBranchName}}<br>{{/if}}
 {{#if main.departmentId}}<strong>Department:</strong> {{main.departmentId}}<br>{{/if}}
 {{#if main.rvType}}<strong>Type:</strong> {{main.rvType}}{{/if}}
+</div>
 </td>
 </tr>
 </table>
@@ -187,8 +182,8 @@ body{
 </tr>
 {{/if}}
 <tr class="net">
-<td class="text-right">Receipt Total</td>
-<td class="text-right">{{#if main.rvTotal}}{{main.rvTotal}}{{else}}0.00{{/if}}</td>
+<td class="text-right"><strong>Receipt Total</strong></td>
+<td class="text-right"><strong>{{#if main.rvTotal}}{{main.rvTotal}}{{else}}0.00{{/if}}</strong></td>
 </tr>
 </table>
 </div>
