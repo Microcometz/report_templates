@@ -44,17 +44,10 @@ body{ font-family:Arial, Helvetica, sans-serif; margin:0; color:#222; }
 <td colspan="3" style="text-align:left;">
 <span class="company-name">{{companyName}}</span><br>
 {{companyAddress}}<br>
-{{#if billingBranchName}}Branch: {{billingBranchName}}{{/if}}
-{{#if billingBranchCode}} ({{billingBranchCode}}){{/if}}
-{{#if billingBranchId}} [ID: {{billingBranchId}}]{{/if}}
-{{#if billingBranchAddress}}<br>{{billingBranchAddress}}{{/if}}<br>
 {{#if companyMobile}}Mobile: {{companyMobile}}{{else}}{{#if companyPhone}}Phone: {{companyPhone}}{{/if}}{{/if}}
 {{#if companyEmail}} &nbsp; Email: {{companyEmail}}{{/if}}<br>
-{{#if companyGstin}}GSTIN: {{companyGstin}}{{/if}}
-{{#if companyTaxId}} &nbsp; Tax ID: {{companyTaxId}}{{/if}}
 {{#if companyPan}} &nbsp; PAN: {{companyPan}}{{/if}}
 {{#if companyCrNumber}} &nbsp; CR No.: {{companyCrNumber}}{{/if}}
-{{#if companyPincode}} &nbsp; PIN: {{companyPincode}}{{/if}}
 </td>
 </tr>
 </table>
@@ -68,14 +61,9 @@ body{ font-family:Arial, Helvetica, sans-serif; margin:0; color:#222; }
 <td>
 <div class="section-title">Journal Details</div>
 <strong>Type:</strong> {{main.jvType}}<br>
-<strong>Branch ID:</strong> {{#if main.branchId}}{{main.branchId}}{{else}}{{branchId}}{{/if}} &nbsp; <strong>Journal Branch ID:</strong> {{journalBranchId}}<br>
-<strong>Department:</strong> {{#if main.department}}{{main.department}}{{else}}{{main.departmentId}}{{/if}}<br>
 <strong>Payment Mode:</strong> {{main.paymentMode}}<br>
 <strong>Cheque No.:</strong> {{main.chequeNumber}} &nbsp; <strong>Cheque Date:</strong> {{main.chequeDate}}<br>
 <strong>UPI Transaction:</strong> {{main.upiTransactionId}} &nbsp; <strong>Auth Code:</strong> {{main.authCode}}<br>
-<strong>Reference Number:</strong> {{main.referenceNumber}} &nbsp; <strong>Reference No.:</strong> {{main.referenceNo}}<br>
-<strong>Currency ID:</strong> {{main.currencyId}} &nbsp; <strong>Exchange Rate:</strong> {{main.currencyExchangeRate}}<br>
-<strong>Ledger:</strong> {{main.ledgerName}}
 </td>
 </tr>
 </table>
@@ -83,20 +71,12 @@ body{ font-family:Arial, Helvetica, sans-serif; margin:0; color:#222; }
 <table class="items-table">
 <thead>
 <tr>
-<th style="width:25%;text-align:left;">Ledger</th>
-<th class="amount" style="width:15%;">Debit</th>
-<th class="amount" style="width:15%;">Credit</th>
-<th style="width:20%;">Manual Journal No.</th>
-<th style="width:25%;">Setoff Narration</th>
+<th style="width:100%;">Setoff Narration</th>
 </tr>
 </thead>
 <tbody>
 {{#each details}}
 <tr>
-<td>{{this.ledgerName}}</td>
-<td class="text-right">{{#if this.debitAmount}}{{this.debitAmount}}{{else}}0.00{{/if}}</td>
-<td class="text-right">{{#if this.creditAmount}}{{this.creditAmount}}{{else}}0.00{{/if}}</td>
-<td>{{this.manualJournalNumber}}</td>
 <td>{{this.setoffNarration}}</td>
 </tr>
 {{/each}}
