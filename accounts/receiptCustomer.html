@@ -45,9 +45,6 @@ body{font-family:Arial,Helvetica,sans-serif;margin:0;color:#222;font-size:13px}
 <strong>Receipt No.</strong><br>{{main.docCode}}<br><br>
 <strong>Date</strong><br>{{main.docDate}}
 {{#if invoiceBranchName}}<br><br><strong>Branch</strong><br>{{invoiceBranchName}}{{else}}{{#if exportContext.invoiceBranch.name}}<br><br><strong>Branch</strong><br>{{exportContext.invoiceBranch.name}}{{else}}{{#if branchName}}<br><br><strong>Branch</strong><br>{{branchName}}{{else}}{{#if branch}}<br><br><strong>Branch</strong><br>{{branch}}{{/if}}{{/if}}{{/if}}{{/if}}
-{{#if invoiceBranchCode}}<br><strong>Branch Code</strong><br>{{invoiceBranchCode}}{{else}}{{#if exportContext.invoiceBranch.code}}<br><strong>Branch Code</strong><br>{{exportContext.invoiceBranch.code}}{{else}}{{#if branchCode}}<br><strong>Branch Code</strong><br>{{branchCode}}{{/if}}{{/if}}{{/if}}
-{{#if invoiceBranchId}}<br><strong>Branch ID</strong><br>{{invoiceBranchId}}{{else}}{{#if exportContext.invoiceBranch.id}}<br><strong>Branch ID</strong><br>{{exportContext.invoiceBranch.id}}{{/if}}{{/if}}
-{{#if invoiceBranchAddress}}<br>{{invoiceBranchAddress}}{{else}}{{#if exportContext.invoiceBranch.address}}<br>{{exportContext.invoiceBranch.address}}{{else}}{{#if branchAddress}}<br>{{branchAddress}}{{/if}}{{/if}}{{/if}}
 </td>
 </tr>
 <tr>
@@ -80,12 +77,9 @@ body{font-family:Arial,Helvetica,sans-serif;margin:0;color:#222;font-size:13px}
 <div class="section-title">Receipt Details</div>
 <strong>Receipt ID:</strong> {{main.id}}<br>
 <strong>Type:</strong> {{main.rvType}}<br>
-<strong>Branch ID:</strong> {{#if main.branchId}}{{main.branchId}}{{else}}{{branchId}}{{/if}} &nbsp; <strong>Receipt Branch ID:</strong> {{receiptBranchId}} &nbsp; <strong>Department:</strong> {{#if main.department}}{{main.department}}{{else}}{{main.departmentId}}{{/if}}<br>
 <strong>Payment Mode:</strong> {{main.paymentMode}} &nbsp; <strong>Bank:</strong> {{main.bankName}}<br>
 <strong>Cheque No.:</strong> {{main.chequeNumber}} &nbsp; <strong>Cheque Date:</strong> {{main.chequeDate}}<br>
 <strong>UPI Transaction:</strong> {{main.upiTransactionId}} &nbsp; <strong>Auth Code:</strong> {{main.authCode}}<br>
-<strong>Reference Number:</strong> {{main.referenceNumber}} &nbsp; <strong>Reference No.:</strong> {{main.referenceNo}}<br>
-<strong>Currency ID:</strong> {{main.currencyId}} &nbsp; <strong>Exchange Rate:</strong> {{main.currencyExchangeRate}}
 </td>
 </tr>
 </table>
