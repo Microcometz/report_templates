@@ -163,8 +163,8 @@ body{
 {{#each details}}
 <tr>
 <td>{{this.ledgerName}}</td>
-<td class="numeric">{{formatNumber this.debitAmount 2}}</td>
-<td class="numeric">{{formatNumber this.creditAmount 2}}</td>
+<td class="numeric">{{#if this.debitAmount}}{{formatNumber this.debitAmount 2}}{{else}}0.00{{/if}}</td>
+<td class="numeric">{{#if this.creditAmount}}{{formatNumber this.creditAmount 2}}{{else}}0.00{{/if}}</td>
 <td>{{this.manualPaymentNumber}}</td>
 <td>{{this.bankName}}</td>
 <td>{{this.remarks}}</td>
@@ -182,8 +182,8 @@ body{
 
 <div class="totals-wrap">
 <table class="totals-table">
-<tr><td>Payment Amount</td><td>{{formatNumber main.pvAmount 2}}</td></tr>
-<tr><td>Total Paid</td><td>{{formatNumber main.paymentAmount 2}}</td></tr>
+<tr><td>Payment Amount</td><td>{{#if main.pvAmount}}{{formatNumber main.pvAmount 2}}{{else}}0.00{{/if}}</td></tr>
+<tr><td>Total Paid</td><td>{{#if main.paymentAmount}}{{formatNumber main.paymentAmount 2}}{{else}}0.00{{/if}}</td></tr>
 </table>
 </div>
 
