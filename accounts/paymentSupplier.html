@@ -4,24 +4,23 @@
 <meta charset="UTF-8">
 <title>Supplier Payment</title>
 <style>
-@page{ size:A4; margin:15mm; }
+@page{ margin:15mm; }
 *{ box-sizing:border-box; }
 body{
     margin:0;
     padding-bottom:18mm;
     color:#111827;
-    font:12px/1.45 Inter, Arial, sans-serif;
-    -webkit-print-color-adjust:exact;
-    print-color-adjust:exact;
+    font-family:Arial, Helvetica, sans-serif;
+    font-size:12px;
+    line-height:1.45;
 }
-.header{
-    display:grid;
-    grid-template-columns:1fr 2fr 1fr;
-    align-items:center;
-    gap:12px;
-    padding-bottom:14px;
+.header-table{
+    width:100%;
+    margin-bottom:14px;
+    border-collapse:collapse;
     border-bottom:1px solid #d1d5db;
 }
+.header-table td{ padding:0 12px 14px; vertical-align:middle; }
 .logo{ display:block; max-width:150px; max-height:40px; object-fit:contain; }
 .title{
     margin:0;
@@ -37,13 +36,8 @@ body{
 .company-info{ margin:14px 0 20px; color:#374151; }
 .company-name{ margin-bottom:3px; color:#111827; font-size:14px; font-weight:700; }
 .company-line{ margin:2px 0; }
-.metadata-grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:24px;
-    margin-bottom:18px;
-}
-.metadata-block{ min-width:0; }
+.meta-table{ width:100%; margin-bottom:18px; border-collapse:collapse; }
+.meta-table td{ width:50%; padding:8px 12px 8px 0; vertical-align:top; }
 .section-title{
     margin-bottom:7px;
     color:#6b7280;
@@ -74,10 +68,10 @@ body{
 .remarks-table td{ padding:5px 0; }
 .remarks-label{ width:20%; color:#6b7280; font-weight:600; }
 .totals-wrap{ display:flex; justify-content:flex-end; margin-top:16px; }
-.totals-table{ width:100%; min-width:260px; max-width:360px; border-collapse:collapse; }
+.totals-table{ width:45%; margin-left:auto; border-collapse:collapse; }
 .totals-table td{ padding:7px 10px; text-align:right; }
 .totals-table tr:first-child td{ border-top:1px solid #111827; }
-.totals-table tr:last-child td{ border-bottom:3px double #111827; font-weight:700; }
+.totals-table tr:last-child td{ border-bottom:1px solid #111827; font-weight:700; }
 .footer{
     position:fixed;
     right:0;
@@ -89,17 +83,18 @@ body{
 }
 @media print{
     .items-table thead{ display:table-header-group; }
-    .items-table tr{ break-inside:avoid; }
+    .items-table tr{ page-break-inside:avoid; }
 }
 </style>
 </head>
 <body>
-<header class="header">
-<div>
+<table class="header-table">
+<tr>
+<td style="width:25%;text-align:left;">
 {{#if image}}<img class="logo" src="data:image/png;base64,{{image}}" alt="Company logo">{{else}}{{#if companyLogo}}<img class="logo" src="data:image/png;base64,{{companyLogo}}" alt="Company logo">{{/if}}{{/if}}
-</div>
-<h1 class="title">SUPPLIER PAYMENT</h1>
-<div class="header-meta">
+ </td>
+<td style="width:50%;" class="title"><h1 class="title">SUPPLIER PAYMENT</h1></td>
+<td style="width:25%;" class="header-meta">
 <div><span class="meta-label">Payment No.</span><br><strong>{{main.docCode}}</strong></div>
 <div><span class="meta-label">Date</span><br>{{main.docDate}}</div>
 <div>
@@ -107,8 +102,9 @@ body{
 {{#if invoiceBranchName}}{{invoiceBranchName}}{{else}}{{#if billingBranchName}}{{billingBranchName}}{{else}}{{#if branchName}}{{branchName}}{{else}}{{branch}}{{/if}}{{/if}}{{/if}}
 {{#if invoiceBranchCode}} ({{invoiceBranchCode}}){{else}}{{#if billingBranchCode}} ({{billingBranchCode}}){{else}}{{#if branchCode}} ({{branchCode}}){{/if}}{{/if}}{{/if}}
 </div>
-</div>
-</header>
+</td>
+</tr>
+</table>
 
 <section class="company-info">
 <div class="company-name">{{companyName}}</div>
@@ -120,13 +116,14 @@ body{
 {{#if companyGstin}}<div class="company-line">GSTIN: {{companyGstin}}{{#if companyTaxId}} | Tax ID: {{companyTaxId}}{{/if}}</div>{{else}}{{#if companyTaxId}}<div class="company-line">Tax ID: {{companyTaxId}}</div>{{/if}}{{/if}}
 </section>
 
-<section class="metadata-grid">
-<div class="metadata-block">
+<table class="meta-table">
+<tr>
+<td>
 <div class="section-title">Paid To</div>
 <div class="metadata-line">{{#if main.customer}}{{main.customer}}{{else}}{{#if details.0.paidTo}}{{details.0.paidTo}}{{else}}-{{/if}}{{/if}}</div>
 {{#if main.ledgerName}}<div class="metadata-line"><strong>Ledger:</strong> {{main.ledgerName}}</div>{{/if}}
-</div>
-<div class="metadata-block">
+</td>
+<td>
 <div class="section-title">Payment Details</div>
 <div class="metadata-line"><strong>Payment ID:</strong> {{main.id}}</div>
 <div class="metadata-line">
@@ -145,8 +142,9 @@ body{
 {{#if main.authCode}}<div class="metadata-line"><strong>Auth Code:</strong> {{main.authCode}}</div>{{/if}}
 {{#if main.referenceNumber}}<div class="metadata-line"><strong>Reference Number:</strong> {{main.referenceNumber}}</div>{{/if}}
 {{#if main.referenceNo}}<div class="metadata-line"><strong>Reference No.:</strong> {{main.referenceNo}}</div>{{/if}}
-</div>
-</section>
+</td>
+</tr>
+</table>
 
 <table class="items-table">
 <thead>
