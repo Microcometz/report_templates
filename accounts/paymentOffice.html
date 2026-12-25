@@ -53,15 +53,11 @@ body{font-family:Arial,Helvetica,sans-serif;margin:0;color:#222;font-size:13px}
 {{companyAddress}}<br>
 {{#if billingBranchName}}Branch: {{billingBranchName}}{{/if}}
 {{#if billingBranchCode}} ({{billingBranchCode}}){{/if}}
-{{#if billingBranchId}} [ID: {{billingBranchId}}]{{/if}}
 {{#if billingBranchAddress}}<br>{{billingBranchAddress}}{{/if}}<br>
 {{#if companyMobile}}Mobile: {{companyMobile}}{{else}}{{#if companyPhone}}Phone: {{companyPhone}}{{/if}}{{/if}}
 {{#if companyEmail}} &nbsp; Email: {{companyEmail}}{{/if}}<br>
-{{#if companyGstin}}GSTIN: {{companyGstin}}{{/if}}
-{{#if companyTaxId}} &nbsp; Tax ID: {{companyTaxId}}{{/if}}
 {{#if companyPan}} &nbsp; PAN: {{companyPan}}{{/if}}
 {{#if companyCrNumber}} &nbsp; CR No.: {{companyCrNumber}}{{/if}}
-{{#if companyPincode}} &nbsp; PIN: {{companyPincode}}{{/if}}
 </td>
 </tr>
 </table>
@@ -75,7 +71,6 @@ body{font-family:Arial,Helvetica,sans-serif;margin:0;color:#222;font-size:13px}
 </td>
 <td>
 <div class="section-title">Payment Details</div>
-<strong>Payment ID:</strong> {{main.id}}<br>
 <strong>Type:</strong> {{main.pvType}}<br>
 {{#if main.paymentMode}}<strong>Payment Mode:</strong> {{main.paymentMode}}{{/if}}
 {{#if main.bankName}} &nbsp; <strong>Bank:</strong> {{main.bankName}}{{/if}}<br>
