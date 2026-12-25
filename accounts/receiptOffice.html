@@ -54,7 +54,6 @@ body{font-family:Arial,Helvetica,sans-serif;margin:0;color:#222;font-size:13px}
 {{#if companyAddress}}{{companyAddress}}{{else}}{{exportContext.company.address}}{{/if}}<br>
 {{#if billingBranchName}}Branch: {{billingBranchName}}{{else}}{{#if exportContext.billingBranch.name}}Branch: {{exportContext.billingBranch.name}}{{/if}}{{/if}}
 {{#if billingBranchCode}} ({{billingBranchCode}}){{else}}{{#if exportContext.billingBranch.code}} ({{exportContext.billingBranch.code}}){{/if}}{{/if}}
-{{#if billingBranchId}} [ID: {{billingBranchId}}]{{else}}{{#if exportContext.billingBranch.id}} [ID: {{exportContext.billingBranch.id}}]{{/if}}{{/if}}
 {{#if billingBranchAddress}}<br>{{billingBranchAddress}}{{else}}{{#if exportContext.billingBranch.address}}<br>{{exportContext.billingBranch.address}}{{/if}}{{/if}}<br>
 {{#if companyMobile}}Mobile: {{companyMobile}}{{else}}{{#if companyPhone}}Phone: {{companyPhone}}{{else}}{{exportContext.company.mobile}}{{/if}}{{/if}}
 {{#if companyEmail}} &nbsp; Email: {{companyEmail}}{{else}}{{#if exportContext.company.email}} &nbsp; Email: {{exportContext.company.email}}{{/if}}{{/if}}<br>
@@ -73,7 +72,6 @@ body{font-family:Arial,Helvetica,sans-serif;margin:0;color:#222;font-size:13px}
 </td>
 <td>
 <div class="section-title">Receipt Details</div>
-<strong>Receipt ID:</strong> {{main.id}}<br>
 <strong>Type:</strong> {{main.rvType}}<br>
 <strong>Payment Mode:</strong> {{main.paymentMode}} &nbsp; <strong>Bank:</strong> {{main.bankName}}<br>
 <strong>Cheque No.:</strong> {{main.chequeNumber}} &nbsp; <strong>Cheque Date:</strong> {{main.chequeDate}}<br>
