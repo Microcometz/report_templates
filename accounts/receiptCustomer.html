@@ -15,6 +15,12 @@ body{font-family:Arial,Helvetica,sans-serif;margin:0;color:#222;font-size:13px}
 .meta-table{width:100%;border-collapse:collapse;margin-bottom:18px}
 .meta-table td{vertical-align:top;width:50%;padding:8px}
 .section-title{font-weight:bold;text-transform:uppercase;font-size:11px;color:#555;margin-bottom:4px}
+.company-details{line-height:1.6}
+.summary-table{width:100%;border-collapse:collapse;table-layout:fixed;margin-bottom:18px}
+.summary-table td{width:50%;vertical-align:top;border:1px solid #aaa;padding:10px 12px}
+.summary-table .section-title{margin-bottom:7px}
+.capitalized{text-transform:capitalize}
+.payment-mode{text-transform:uppercase;font-weight:bold}
 .details-table{width:100%;border-collapse:collapse;table-layout:fixed}
 .details-table th{background:#444;color:#fff;border:1px solid #444;padding:6px 4px;font-size:9px;text-align:left}
 .details-table td{border:1px solid #ddd;padding:6px 4px;font-size:10px;overflow-wrap:anywhere}
@@ -49,37 +55,32 @@ body{font-family:Arial,Helvetica,sans-serif;margin:0;color:#222;font-size:13px}
 </tr>
 <tr>
 <td colspan="3">
+<div class="company-details">
 <span class="company-name">{{#if companyName}}{{companyName}}{{else}}{{exportContext.company.name}}{{/if}}</span><br>
 {{#if companyAddress}}{{companyAddress}}{{else}}{{exportContext.company.address}}{{/if}}<br>
-{{#if billingBranchName}}Branch: {{billingBranchName}}{{else}}{{#if exportContext.billingBranch.name}}Branch: {{exportContext.billingBranch.name}}{{/if}}{{/if}}
-{{#if billingBranchCode}} ({{billingBranchCode}}){{else}}{{#if exportContext.billingBranch.code}} ({{exportContext.billingBranch.code}}){{/if}}{{/if}}
-{{#if billingBranchId}} [ID: {{billingBranchId}}]{{else}}{{#if exportContext.billingBranch.id}} [ID: {{exportContext.billingBranch.id}}]{{/if}}{{/if}}
-{{#if billingBranchAddress}}<br>{{billingBranchAddress}}{{else}}{{#if exportContext.billingBranch.address}}<br>{{exportContext.billingBranch.address}}{{/if}}{{/if}}<br>
 {{#if companyMobile}}Mobile: {{companyMobile}}{{else}}{{#if companyPhone}}Phone: {{companyPhone}}{{else}}{{exportContext.company.mobile}}{{/if}}{{/if}}
 {{#if companyEmail}} &nbsp; Email: {{companyEmail}}{{else}}{{#if exportContext.company.email}} &nbsp; Email: {{exportContext.company.email}}{{/if}}{{/if}}<br>
-{{#if companyGstin}}GSTIN: {{companyGstin}}{{else}}{{#if exportContext.company.gstin}}GSTIN: {{exportContext.company.gstin}}{{/if}}{{/if}}
-{{#if companyTaxId}} &nbsp; Tax ID: {{companyTaxId}}{{/if}}
-{{#if companyPan}} &nbsp; PAN: {{companyPan}}{{else}}{{#if exportContext.company.pan}} &nbsp; PAN: {{exportContext.company.pan}}{{/if}}{{/if}}
-{{#if companyCrNumber}} &nbsp; CR No.: {{companyCrNumber}}{{else}}{{#if exportContext.company.crNumber}} &nbsp; CR No.: {{exportContext.company.crNumber}}{{/if}}{{/if}}
-{{#if companyPincode}} &nbsp; PIN: {{companyPincode}}{{else}}{{#if exportContext.company.pincode}} &nbsp; PIN: {{exportContext.company.pincode}}{{/if}}{{/if}}
+{{#if companyGstin}}GSTIN/Tax ID: {{companyGstin}}{{else}}{{#if companyTaxId}}GSTIN/Tax ID: {{companyTaxId}}{{else}}{{#if exportContext.company.gstin}}GSTIN/Tax ID: {{exportContext.company.gstin}}{{else}}{{#if exportContext.company.taxId}}GSTIN/Tax ID: {{exportContext.company.taxId}}{{/if}}{{/if}}{{/if}}{{/if}}
+</div>
 </td>
 </tr>
 </table>
 
-<table class="meta-table">
+<table class="summary-table">
 <tr>
 <td>
-<div class="section-title">Received From</div>
-<strong>{{main.customer}}</strong><br>
-{{#if main.ledgerName}}Ledger: {{main.ledgerName}}{{/if}}
+<div class="section-title">Deposit Account</div>
+{{#if main.ledgerName}}<strong class="capitalized">{{main.ledgerName}}</strong>{{/if}}
+{{#if main.rvType}}<br>Account Type: <span class="capitalized">{{main.rvType}}</span>{{/if}}
 </td>
 <td>
-<div class="section-title">Receipt Details</div>
-<strong>Receipt ID:</strong> {{main.id}}<br>
-<strong>Type:</strong> {{main.rvType}}<br>
-<strong>Payment Mode:</strong> {{main.paymentMode}} &nbsp; <strong>Bank:</strong> {{main.bankName}}<br>
-<strong>Cheque No.:</strong> {{main.chequeNumber}} &nbsp; <strong>Cheque Date:</strong> {{main.chequeDate}}<br>
-<strong>UPI Transaction:</strong> {{main.upiTransactionId}} &nbsp; <strong>Auth Code:</strong> {{main.authCode}}<br>
+<div class="section-title">Payment Instrument Details</div>
+{{#if main.paymentMode}}<strong>Payment Mode:</strong> <span class="payment-mode">{{main.paymentMode}}</span><br>{{/if}}
+{{#if main.upiTransactionId}}<strong>UPI Transaction ID:</strong> {{main.upiTransactionId}}<br>{{/if}}
+{{#if main.chequeNumber}}<strong>Cheque No.:</strong> {{main.chequeNumber}}<br>{{/if}}
+{{#if main.chequeDate}}<strong>Cheque Date:</strong> {{main.chequeDate}}<br>{{/if}}
+{{#if main.bankName}}<strong>Bank Name:</strong> {{main.bankName}}<br>{{/if}}
+{{#if main.authCode}}<strong>Auth Code:</strong> {{main.authCode}}{{/if}}
 </td>
 </tr>
 </table>
