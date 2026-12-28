@@ -12,16 +12,15 @@ body{font-family:Arial,Helvetica,sans-serif;margin:0;color:#222;font-size:13px}
 .title{text-align:center}
 .title h1{margin:0;font-size:22px;letter-spacing:1px}
 .company-name{font-size:16px;font-weight:bold}
-.meta-table{width:100%;border-collapse:collapse;margin-bottom:18px}
-.meta-table td{vertical-align:top;width:50%;padding:8px}
 .section-title{font-weight:bold;text-transform:uppercase;font-size:11px;color:#555;margin-bottom:4px}
+.company-details{line-height:1.6}
+.summary-table{width:100%;border-collapse:collapse;table-layout:fixed;margin-bottom:18px}
+.summary-table td{width:50%;vertical-align:top;border:1px solid #aaa;padding:10px 12px}
+.summary-table .section-title{margin-bottom:7px}
 .details-table{width:100%;border-collapse:collapse;table-layout:fixed}
 .details-table th{background:#444;color:#fff;border:1px solid #444;padding:6px 4px;font-size:9px;text-align:left}
 .details-table td{border:1px solid #ddd;padding:6px 4px;font-size:10px;overflow-wrap:anywhere}
 .amount{text-align:right}
-.remarks-table{width:100%;border-collapse:collapse;margin-top:16px}
-.remarks-table td{border:1px solid #ddd;padding:8px}
-.remarks-table td:first-child{width:20%;font-weight:bold}
 .amount-box{margin:18px 0 0 auto;width:45%;border-collapse:collapse}
 .amount-box td{padding:8px;border-bottom:1px solid #eee}
 .amount-box tr:last-child td{font-weight:bold;font-size:15px;border-top:2px solid #333;border-bottom:none}
@@ -39,7 +38,7 @@ body{font-family:Arial,Helvetica,sans-serif;margin:0;color:#222;font-size:13px}
 <td style="width:25%">
 {{#if image}}<img class="logo" src="data:image/png;base64,{{image}}" alt="logo">{{else}}{{#if companyLogo}}<img class="logo" src="data:image/png;base64,{{companyLogo}}" alt="logo">{{/if}}{{/if}}
 </td>
-<td style="width:50%" class="title"><h1>SUPPLIER JOURNAL</h1></td>
+<td style="width:50%" class="title"><h1>JOURNAL VOUCHER</h1></td>
 <td style="width:25%;text-align:right">
 <strong>Journal No.</strong><br>{{main.docCode}}<br><br>
 <strong>Date</strong><br>{{main.docDate}}
@@ -48,33 +47,32 @@ body{font-family:Arial,Helvetica,sans-serif;margin:0;color:#222;font-size:13px}
 </tr>
 <tr>
 <td colspan="3">
+<div class="company-details">
 <span class="company-name">{{companyName}}</span><br>
 {{companyAddress}}<br>
-{{#if billingBranchName}}Branch: {{billingBranchName}}{{/if}}
-{{#if billingBranchCode}} ({{billingBranchCode}}){{/if}}
-{{#if billingBranchAddress}}<br>{{billingBranchAddress}}{{/if}}<br>
 {{#if companyMobile}}Mobile: {{companyMobile}}{{else}}{{#if companyPhone}}Phone: {{companyPhone}}{{/if}}{{/if}}
 {{#if companyEmail}} &nbsp; Email: {{companyEmail}}{{/if}}<br>
-{{#if companyPan}} &nbsp; PAN: {{companyPan}}{{/if}}
-{{#if companyCrNumber}} &nbsp; CR No.: {{companyCrNumber}}{{/if}}
+{{#if companyGstin}}GSTIN/Tax ID: {{companyGstin}}{{else}}{{#if companyTaxId}}GSTIN/Tax ID: {{companyTaxId}}{{else}}{{#if exportContext.company.gstin}}GSTIN/Tax ID: {{exportContext.company.gstin}}{{else}}{{#if exportContext.company.taxId}}GSTIN/Tax ID: {{exportContext.company.taxId}}{{/if}}{{/if}}{{/if}}{{/if}}
+</div>
 </td>
 </tr>
 </table>
 
-<table class="meta-table">
+<table class="summary-table">
 <tr>
 <td>
-<div class="section-title">Department</div>
-<strong>{{#if main.department}}{{main.department}}{{else}}-{{/if}}</strong>
+<div class="section-title">Voucher Details</div>
+<strong>Voucher Type:</strong> Journal Entry<br>
+{{#if main.referenceNo}}<strong>Reference No.:</strong> {{main.referenceNo}}{{else}}{{#if main.referenceNumber}}<strong>Reference No.:</strong> {{main.referenceNumber}}{{/if}}{{/if}}
 </td>
 <td>
-<div class="section-title">Journal Details</div>
-<strong>Type:</strong> {{main.jvType}}<br>
-{{#if main.paymentMode}}<strong>Payment Mode:</strong> {{main.paymentMode}}<br>{{/if}}
-{{#if main.chequeNumber}}<strong>Cheque No.:</strong> {{main.chequeNumber}}{{/if}}
-{{#if main.chequeDate}} &nbsp; <strong>Cheque Date:</strong> {{main.chequeDate}}{{/if}}<br>
-{{#if main.upiTransactionId}}<strong>UPI Transaction:</strong> {{main.upiTransactionId}}{{/if}}
-{{#if main.authCode}} &nbsp; <strong>Auth Code:</strong> {{main.authCode}}{{/if}}
+<div class="section-title">Remarks / Narration</div>
+{{#if main.journalMainRemarks}}
+<strong>Remarks:</strong> {{main.journalMainRemarks}}
+{{#if main.narration}}<br><strong>Narration:</strong> {{main.narration}}{{/if}}
+{{else}}
+{{#if main.narration}}<strong>Narration:</strong> {{main.narration}}{{else}}N/A{{/if}}
+{{/if}}
 </td>
 </tr>
 </table>
@@ -100,11 +98,6 @@ body{font-family:Arial,Helvetica,sans-serif;margin:0;color:#222;font-size:13px}
 </tr>
 {{/each}}
 </tbody>
-</table>
-
-<table class="remarks-table">
-{{#if main.journalMainRemarks}}<tr><td>Journal Remarks</td><td>{{main.journalMainRemarks}}</td></tr>{{/if}}
-{{#if main.narration}}<tr><td>Narration</td><td>{{main.narration}}</td></tr>{{/if}}
 </table>
 
 <table class="amount-box">
